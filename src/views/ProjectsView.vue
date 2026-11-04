@@ -7,6 +7,8 @@ import nexusImg from "@/assets/projects/nexusImg.png";
 import sianImg from "@/assets/projects/sianImg.jpeg";
 import sappImg from "@/assets/projects/sappImg.png";
 import barberImg from "@/assets/projects/barberImg.png";
+import goodWebImg from "@/assets/projects/goodWeb.png";
+import tortillasWebImg from "@/assets/projects/tortillasWeb.png";
 
 interface Project {
   id: number;
@@ -168,7 +170,7 @@ const allProjects: Project[] = [
       "Tienda online de indumentaria con colecciones seleccionadas, catálogo, búsqueda y bolsa de compras. Una experiencia de compra enfocada en diseño consciente y prendas para usar todos los días.",
     tags: ["Vue", "TypeScript", "E-commerce", "Diseño responsive"],
     category: "web",
-    image: null,
+    image: goodWebImg,
     link: "https://good-ashy-eta.vercel.app/",
     featured: false,
     status: "en uso",
@@ -183,7 +185,7 @@ const allProjects: Project[] = [
       "Menú online para consultar variedades y precios de tortillas, armar un pedido y conocer horarios de envío y puntos de retiro.",
     tags: ["Vue", "JavaScript", "Catálogo online", "Pedidos"],
     category: "web",
-    image: null,
+    image: tortillasWebImg,
     link: "https://tortilla-la7-frontend.vercel.app/",
     featured: false,
     status: "en uso",
