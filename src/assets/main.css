@@ -26,3 +26,19 @@ body {
 [data-reveal][data-delay="300"] { transition-delay: 300ms; }
 [data-reveal][data-delay="400"] { transition-delay: 400ms; }
 [data-reveal][data-delay="500"] { transition-delay: 500ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

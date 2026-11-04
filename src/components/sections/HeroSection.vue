@@ -1,132 +1,36 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, computed } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
+import goodWebImg from "@/assets/projects/goodWeb.png";
 
 const loaded = ref(false);
 const scrollY = ref(0);
-
-// ── Count-up ────────────────────────────────
-const displayAnio = ref(0);
-const displayProyectos = ref(0);
-const displayClientes = ref(0);
-
-// ── Typewriter ──────────────────────────────
-const displayedCode = ref("");
-const showCursor = ref(true);
 
 function onScroll() {
   scrollY.value = window.scrollY;
 }
 
-const fullCode = `const app = {
-  nombre: "VibraniumCode",
-  ubicacion: "Buenos Aires",
-  servicios: [
-    "Desarrollo Web",
-    "Software a Medida",
-    "Consultoría Tech",
-  ],
-  stack: ["Vue", "Node", "TypeScript"],
-  disponible: true,
-}`;
-
 onMounted(() => {
-  // Animación entrada
-  setTimeout(() => {
+  requestAnimationFrame(() => {
     loaded.value = true;
-  }, 100);
-
-  // Count-up
-  const duration = 2000;
-  const startTime = performance.now();
-  const countUp = (currentTime: number) => {
-    const progress = Math.min((currentTime - startTime) / duration, 1);
-    displayAnio.value = Math.floor(progress * 7);
-    displayProyectos.value = Math.floor(progress * 4);
-    displayClientes.value = Math.floor(progress * 3);
-    if (progress < 1) requestAnimationFrame(countUp);
-    else {
-      displayAnio.value = 1;
-      displayProyectos.value = 5;
-      displayClientes.value = 3;
-    }
-  };
-  requestAnimationFrame(countUp);
-
-  // Typewriter — empieza 800ms después para que se vea la entrada
-  let i = 0;
-  setTimeout(() => {
-    const interval = setInterval(() => {
-      displayedCode.value = fullCode.slice(0, i);
-      i++;
-      if (i > fullCode.length) clearInterval(interval);
-    }, 35); // velocidad: 35ms por letra
-  }, 800);
-
-  // Cursor parpadeante
-  setInterval(() => {
-    showCursor.value = !showCursor.value;
-  }, 500);
+  });
+  window.addEventListener("scroll", onScroll, { passive: true });
 });
+
+onUnmounted(() => window.removeEventListener("scroll", onScroll));
 
 const stats = [
-  { value: displayAnio, label: "Años de experiencia" },
-  { value: displayProyectos, label: "Proyectos entregados" },
-  { value: displayClientes, label: "Clientes satisfechos" },
+  { value: "7+", label: "Años de experiencia" },
+  { value: "9", label: "Proyectos entregados" },
+  { value: "3", label: "Clientes acompañados" },
 ];
 
-const colorizedCode = computed(() => {
-  const tokens: { text: string; color: string }[] = [];
-  const code = displayedCode.value;
-
-  // Regex para tokenizar
-  const regex =
-    /(".*?")|(\btrue\b|\bfalse\b)|(const|let|var)|([a-zA-ZÀ-ú_]+(?=:))|(\[|\]|\{|\})|(\d+)/g;
-
-  let lastIndex = 0;
-  let match;
-
-  while ((match = regex.exec(code)) !== null) {
-    // Texto antes del match — blanco
-    if (match.index > lastIndex) {
-      tokens.push({
-        text: code.slice(lastIndex, match.index),
-        color: "text-white/60",
-      });
-    }
-
-    if (match[1])
-      tokens.push({ text: match[1], color: "text-green-400/80" }); // strings
-    else if (match[2])
-      tokens.push({ text: match[2], color: "text-violet-400" }); // true/false
-    else if (match[3])
-      tokens.push({ text: match[3], color: "text-violet-300" }); // const/let
-    else if (match[4])
-      tokens.push({ text: match[4], color: "text-blue-300/80" }); // keys
-    else if (match[5])
-      tokens.push({ text: match[5], color: "text-white/30" }); // brackets
-    else if (match[6])
-      tokens.push({ text: match[6], color: "text-yellow-300/80" }); // números
-
-    lastIndex = regex.lastIndex;
-  }
-
-  // Resto del texto
-  if (lastIndex < code.length) {
-    tokens.push({ text: code.slice(lastIndex), color: "text-white/60" });
-  }
-
-  return tokens;
-});
-
-onMounted(() => window.addEventListener("scroll", onScroll));
-onUnmounted(() => window.removeEventListener("scroll", onScroll));
+const whatsappUrl = "https://wa.me/5491154251100";
 </script>
+
 <template>
-  <section
-    class="relative min-h-screen bg-black flex items-center overflow-hidden"
-  >
-    <!-- FONDO DECORATIVO — sin el absolute que molesta -->
+  <section class="relative min-h-screen bg-black flex items-center overflow-hidden">
     <span
+      aria-hidden="true"
       class="absolute text-[20vw] font-black tracking-tighter text-white/5 uppercase leading-none pointer-events-none select-none"
       :style="{
         top: '50%',
@@ -137,13 +41,10 @@ onUnmounted(() => window.removeEventListener("scroll", onScroll));
       CODE
     </span>
 
-    <!-- GRID DOS COLUMNAS -->
     <div
-      class="relative z-10 w-full max-w-7xl mx-auto px-6 py-32 grid grid-cols-1 md:grid-cols-2 gap-16 items-center"
+      class="relative z-10 w-full max-w-7xl mx-auto px-6 pt-32 pb-20 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center"
     >
-      <!-- COLUMNA IZQUIERDA -->
-      <div class="flex flex-col gap-8">
-        <!-- Badge -->
+      <div class="flex flex-col gap-7">
         <div
           :class="[
             'inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-700/40 text-violet-300 text-xs tracking-widest uppercase w-fit transition-all duration-700',
@@ -151,13 +52,12 @@ onUnmounted(() => window.removeEventListener("scroll", onScroll));
           ]"
         >
           <span class="w-1.5 h-1.5 rounded-full bg-violet-500 animate-pulse" />
-          Desarrollo de Software · Buenos Aires
+          Desarrollo de software · Buenos Aires
         </div>
 
-        <!-- Título -->
         <h1
           :class="[
-            'text-6xl md:text-7xl font-black tracking-tighter leading-none text-white transition-all duration-700 delay-150',
+            'text-6xl md:text-7xl xl:text-8xl font-black tracking-tighter leading-[0.92] text-white transition-all duration-700 delay-100',
             loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4',
           ]"
         >
@@ -166,110 +66,90 @@ onUnmounted(() => window.removeEventListener("scroll", onScroll));
           <span class="text-violet-400">resuelve.</span>
         </h1>
 
-        <!-- Subtítulo -->
         <p
           :class="[
-            'text-white/50 text-lg leading-relaxed transition-all duration-700 delay-300',
+            'text-white/60 text-lg leading-relaxed max-w-xl transition-all duration-700 delay-200',
             loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4',
           ]"
         >
-          En VibraniumCode transformamos ideas en productos digitales reales.
-          Web, software a medida y soluciones que funcionan.
+          Creamos sitios y sistemas a medida para que tu negocio trabaje mejor,
+          venda online y atienda a sus clientes con menos fricción.
         </p>
 
-        <!-- Botones -->
         <div
           :class="[
-            'flex flex-col sm:flex-row items-stretch sm:items-center gap-3 transition-all duration-700 delay-500',
+            'flex flex-col sm:flex-row items-stretch sm:items-center gap-3 transition-all duration-700 delay-300',
             loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4',
           ]"
         >
           <RouterLink
-            to="/services"
+            to="/projects"
             class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-violet-700 hover:bg-violet-600 text-white text-sm tracking-widest uppercase rounded-full transition-all duration-300"
           >
-            Ver servicios <span>→</span>
+            Ver proyectos <span aria-hidden="true">→</span>
           </RouterLink>
-          <RouterLink
-            to="/contact"
-            class="inline-flex items-center justify-center gap-2 px-6 py-3 border border-violet-700/50 text-violet-300 hover:bg-violet-700/20 text-sm tracking-widest uppercase rounded-full transition-all duration-300"
+          <a
+            :href="whatsappUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/15 text-white/80 hover:border-green-500/60 hover:text-green-300 text-sm tracking-widest uppercase rounded-full transition-all duration-300"
           >
-            Contactanos
-          </RouterLink>
+            Hablemos por WhatsApp <span aria-hidden="true">↗</span>
+          </a>
         </div>
 
-        <!-- Stats -->
         <div
           :class="[
-            'flex items-start gap-4 md:gap-10 pt-4 border-t border-white/5 transition-all duration-700 delay-700',
+            'flex items-start gap-4 md:gap-8 pt-5 border-t border-white/10 transition-all duration-700 delay-500',
             loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4',
           ]"
         >
-          <template v-for="(stat, index) in stats" :key="index">
+          <template v-for="(stat, index) in stats" :key="stat.label">
             <div class="flex flex-col">
-              <span
-                class="text-2xl md:text-3xl font-black tracking-tighter text-white"
-                >{{ stat.value }}</span
-              >
-              <span
-                class="text-[9px] md:text-xs tracking-wider uppercase text-white/40 leading-tight"
-                >{{ stat.label }}</span
-              >
+              <span class="text-2xl md:text-3xl font-black tracking-tighter text-white">{{ stat.value }}</span>
+              <span class="text-[9px] md:text-xs tracking-wider uppercase text-white/45 leading-tight">{{ stat.label }}</span>
             </div>
-            <span
-              v-if="index < stats.length - 1"
-              class="h-8 w-px bg-white/10 mt-1"
-            />
+            <span v-if="index < stats.length - 1" class="h-8 w-px bg-white/10 mt-1" />
           </template>
         </div>
       </div>
-      <!-- FIN COLUMNA IZQUIERDA -->
 
-      <!-- COLUMNA DERECHA — Terminal -->
-      <div
+      <a
+        href="https://good-ashy-eta.vercel.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Ver GOOD, tienda online desarrollada por VibraniumCode"
         :class="[
-          'transition-all duration-1000 delay-300',
+          'group block transition-all duration-1000 delay-200',
           loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8',
         ]"
       >
-        <div
-          class="rounded-2xl border border-white/10 bg-white/3 backdrop-blur-sm overflow-hidden"
-        >
-          <!-- Dots -->
-          <div
-            class="flex items-center gap-2 px-4 py-3 border-b border-white/5 bg-white/2"
-          >
-            <span class="w-3 h-3 rounded-full bg-red-500/70" />
-            <span class="w-3 h-3 rounded-full bg-yellow-500/70" />
-            <span class="w-3 h-3 rounded-full bg-green-500/70" />
-            <span class="ml-4 text-xs text-white/20 tracking-widest font-mono"
-              >vibraniumcode.ts</span
-            >
-          </div>
-
-          <!-- Código -->
-          <div class="p-6 font-mono text-sm leading-relaxed min-h-80">
-            <div class="p-6 font-mono text-sm leading-relaxed min-h-80">
-              <div class="whitespace-pre-wrap break-words">
-                <span
-                  v-for="(token, i) in colorizedCode"
-                  :key="i"
-                  :class="token.color"
-                  >{{ token.text }}</span
-                >
-                <span
-                  :class="[
-                    'inline-block w-2 h-4 bg-violet-400 align-middle ml-0.5',
-                    showCursor ? 'opacity-100' : 'opacity-0',
-                  ]"
-                />
-              </div>
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3 shadow-2xl shadow-violet-950/30 transition-colors duration-500 group-hover:border-violet-500/40">
+          <div class="flex items-center justify-between px-3 py-3">
+            <div class="flex items-center gap-2" aria-hidden="true">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-400/70" />
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/70" />
+              <span class="w-2.5 h-2.5 rounded-full bg-green-400/70" />
             </div>
+            <span class="text-[10px] tracking-widest uppercase text-white/35">Proyecto destacado · GOOD</span>
+          </div>
+          <div class="overflow-hidden rounded-xl border border-white/5 aspect-[16/10]">
+            <img
+              :src="goodWebImg"
+              alt="Vista de la tienda online GOOD"
+              fetchpriority="high"
+              class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+            />
+          </div>
+          <div class="flex items-center justify-between gap-4 px-3 py-4">
+            <div>
+              <p class="text-lg font-bold text-white">GOOD</p>
+              <p class="text-sm text-white/45">Tienda online de indumentaria</p>
+            </div>
+            <span class="text-sm font-semibold text-violet-300 group-hover:text-violet-200">Ver sitio ↗</span>
           </div>
         </div>
-      </div>
-      <!-- FIN COLUMNA DERECHA -->
+      </a>
     </div>
-    <!-- FIN GRID -->
   </section>
 </template>

@@ -11,11 +11,12 @@ const form = ref({
 
 const sending = ref(false);
 const sent = ref(false);
+const errorMessage = ref("");
 
 async function handleSubmit() {
-  if (!form.value.name || !form.value.email || !form.value.message) return;
-
   sending.value = true;
+  sent.value = false;
+  errorMessage.value = "";
 
   try {
     const response = await fetch("/api/contact", {
@@ -38,10 +39,10 @@ async function handleSubmit() {
         sent.value = false;
       }, 3000);
     } else {
-      alert("Error al enviar el mensaje. Intentá de nuevo.");
+      errorMessage.value = "No se pudo enviar el mensaje. Intentá de nuevo.";
     }
-  } catch (error) {
-    alert("Error de conexión. Intentá de nuevo.");
+  } catch {
+    errorMessage.value = "Hubo un error de conexión. Revisá tu internet e intentá de nuevo.";
   } finally {
     sending.value = false;
   }
@@ -88,6 +89,15 @@ const contactInfo = [
           formularios infinitos.
         </p>
 
+        <a
+          href="https://wa.me/5491154251100"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex w-fit items-center gap-3 px-6 py-3 rounded-full border border-green-500/40 text-green-300 hover:bg-green-500/10 transition-colors"
+        >
+          Escribinos por WhatsApp <span aria-hidden="true">↗</span>
+        </a>
+
         <!-- Info de contacto -->
         <div class="flex flex-col gap-4">
           <a
@@ -118,15 +128,19 @@ const contactInfo = [
       </div>
 
       <!-- COLUMNA DERECHA — Formulario -->
-      <div data-reveal class="flex flex-col gap-6">
+      <form data-reveal class="flex flex-col gap-6" @submit.prevent="handleSubmit">
         <!-- Name -->
         <div class="flex flex-col gap-2">
-          <label class="text-xs tracking-widest uppercase text-white/20">
+          <label for="contact-name" class="text-xs tracking-widest uppercase text-white/40">
             Nombre
           </label>
           <input
+            id="contact-name"
             v-model="form.name"
             type="text"
+            name="name"
+            autocomplete="name"
+            required
             placeholder="Tu nombre"
             class="bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/20 text-sm focus:outline-none focus:border-violet-700/60 focus:bg-violet-950/10 transition-all duration-300"
           />
@@ -134,12 +148,16 @@ const contactInfo = [
 
         <!-- Email -->
         <div class="flex flex-col gap-2">
-          <label class="text-xs tracking-widest uppercase text-white/20">
+          <label for="contact-email" class="text-xs tracking-widest uppercase text-white/40">
             Email
           </label>
           <input
+            id="contact-email"
             v-model="form.email"
             type="email"
+            name="email"
+            autocomplete="email"
+            required
             placeholder="tu@email.com"
             class="bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/20 text-sm focus:outline-none focus:border-violet-700/60 focus:bg-violet-950/10 transition-all duration-300"
           />
@@ -147,11 +165,14 @@ const contactInfo = [
 
         <!-- Mensaje -->
         <div class="flex flex-col gap-2">
-          <label class="text-xs tracking-widest uppercase text-white/20">
+          <label for="contact-message" class="text-xs tracking-widest uppercase text-white/40">
             Mensaje
           </label>
           <textarea
+            id="contact-message"
             v-model="form.message"
+            name="message"
+            required
             placeholder="Contanos tu proyecto..."
             rows="5"
             class="bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/20 text-sm focus:outline-none focus:border-violet-700/60 focus:bg-violet-950/10 transition-all duration-300 resize-none"
@@ -160,6 +181,7 @@ const contactInfo = [
 
         <!-- Botón -->
         <button
+          type="submit"
           :disabled="sending || sent"
           class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm tracking-widest uppercase transition-all duration-300 font-medium"
           :class="
@@ -167,13 +189,18 @@ const contactInfo = [
               ? 'bg-green-700 text-white border border-green-600'
               : 'bg-violet-700 hover:bg-violet-600 text-white'
           "
-          @click="handleSubmit"
         >
           <span v-if="sending">Enviando...</span>
           <span v-else-if="sent">Mensaje enviado ✓</span>
           <span v-else>Enviar mensaje →</span>
         </button>
-      </div>
+        <p v-if="sent" role="status" aria-live="polite" class="text-sm text-green-300">
+          Mensaje enviado. Gracias por escribirnos.
+        </p>
+        <p v-if="errorMessage" role="alert" class="text-sm text-red-300">
+          {{ errorMessage }}
+        </p>
+      </form>
     </div>
   </section>
 </template>
