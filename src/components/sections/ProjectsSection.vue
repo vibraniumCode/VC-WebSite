@@ -89,6 +89,28 @@ const featuredProjects: Project[] = [
     link: "https://portfolio-mlopez.vercel.app/",
     featured: false,
   },
+  {
+    number: "05",
+    name: "GOOD",
+    version: "v1.0",
+    description:
+      "Tienda online de indumentaria con colecciones seleccionadas, catálogo, búsqueda y bolsa de compras. Una experiencia de compra enfocada en diseño consciente y prendas para usar todos los días.",
+    tags: ["Vue", "TypeScript", "E-commerce", "Diseño responsive"],
+    image: null,
+    link: "https://good-ashy-eta.vercel.app/",
+    featured: false,
+  },
+  {
+    number: "06",
+    name: "Tortillas La 7",
+    version: "v1.0",
+    description:
+      "Menú online para consultar variedades y precios de tortillas, armar un pedido y conocer horarios de envío y puntos de retiro.",
+    tags: ["Vue", "JavaScript", "Catálogo online", "Pedidos"],
+    image: null,
+    link: "https://tortilla-la7-frontend.vercel.app/",
+    featured: false,
+  },
 ];
 
 const featured = featuredProjects[0];
