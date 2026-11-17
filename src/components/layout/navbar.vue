@@ -30,7 +30,8 @@ const links = [
 <template>
   <header
     :class="[
-      'fixed top-4 z-50 transition-all duration-500 rounded-2xl',
+      'fixed z-50 transition-all duration-500 rounded-2xl',
+      route.path === '/' ? 'top-12' : 'top-4',
       'w-[calc(100%-2rem)] md:w-auto md:min-w-250',
       'left-1/2 -translate-x-1/2',
       isScrolled
