@@ -4,13 +4,13 @@ import ContactSection from "@/components/sections/ContactSection.vue";
 
 <template>
   <!-- Hero de la página -->
-  <section class="bg-black pt-40 pb-16 px-6">
+  <section class="brand-light bg-black px-5 pb-12 pt-32 sm:px-8 md:pt-40">
     <div class="max-w-7xl mx-auto flex flex-col gap-4">
       <span class="text-xs tracking-widest uppercase text-violet-400">
         Contacto
       </span>
       <h1
-        class="text-6xl md:text-8xl font-black tracking-tighter text-white leading-none"
+        class="text-5xl font-semibold tracking-[-.05em] text-white leading-[1.02] sm:text-6xl md:text-7xl"
       >
         Hablemos.
       </h1>

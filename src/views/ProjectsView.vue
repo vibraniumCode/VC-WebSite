@@ -206,18 +206,6 @@ const filtered = computed(() =>
     : allProjects.filter((p) => p.category === activeFilter.value),
 );
 
-const hoveredId = ref<number | null>(null);
-
-function openLink(link: string | null) {
-  if (link) window.open(link, "_blank", "noopener");
-}
-
-const statusColor: Record<Project["status"], string> = {
-  "en uso": "text-emerald-400 border-emerald-800/60",
-  "en desarrollo": "text-amber-400 border-amber-800/60",
-  finalizado: "text-white/30 border-white/10",
-};
-
 const categoryLabel: Record<string, string> = {
   todos: "Todos",
   web: "Web",
@@ -227,199 +215,62 @@ const categoryLabel: Record<string, string> = {
 </script>
 
 <template>
-  <main class="min-h-screen bg-black">
-    <!-- ── Hero ── -->
-    <section class="pt-40 pb-20 px-6">
-      <div class="max-w-7xl mx-auto">
-        <span
-          class="text-xs tracking-widest uppercase text-violet-400 block mb-4"
-        >
-          Vibranium Code
-        </span>
-        <h1
-          class="text-6xl md:text-8xl font-black tracking-tighter text-white leading-none mb-6"
-        >
-          Proyectos
-        </h1>
-        <p class="text-white/40 text-lg max-w-xl leading-relaxed">
-          Sistemas reales construidos para clientes reales. Desde apps de
-          escritorio hasta plataformas web modernas.
-        </p>
-      </div>
-    </section>
-
-    <!-- ── Filtros ── -->
-    <section class="px-6 pb-12">
-      <div class="max-w-7xl mx-auto">
-        <div class="flex items-center gap-2 flex-wrap">
-          <button
-            v-for="cat in categories"
-            :key="cat"
-            @click="activeFilter = cat"
-            class="text-xs tracking-widest uppercase px-4 py-2 rounded-full border transition-all duration-300"
-            :class="
-              activeFilter === cat
-                ? 'border-violet-700/60 text-violet-300 bg-violet-950/30'
-                : 'border-white/10 text-white/30 hover:border-white/20 hover:text-white/50'
-            "
-          >
-            {{ categoryLabel[cat] ?? cat }}
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── Grid de proyectos ── -->
-    <section class="px-6 pb-32">
-      <div class="max-w-7xl mx-auto">
-        <!-- Contador -->
-        <p class="text-xs text-white/20 tracking-widest uppercase mb-8">
-          {{ filtered.length }} proyecto{{ filtered.length !== 1 ? "s" : "" }}
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          <div
-            v-for="project in filtered"
-            :key="project.id"
-            class="relative overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02] flex flex-col transition-all duration-500 group"
-            :class="[
-              hoveredId === project.id
-                ? 'border-violet-900/50 bg-violet-950/10'
-                : '',
-              project.link ? 'cursor-pointer' : 'cursor-default',
-            ]"
-            @mouseenter="hoveredId = project.id"
-            @mouseleave="hoveredId = null"
-            @click="openLink(project.link)"
-          >
-            <!-- Imagen / Placeholder -->
-            <div
-              class="h-52 overflow-hidden relative bg-white/[0.02] border-b border-white/5"
-            >
-              <img
-                v-if="project.image"
-                :src="project.image"
-                :alt="project.name"
-                loading="lazy"
-                class="w-full h-full object-cover object-top opacity-60 group-hover:opacity-90 transition-all duration-700 group-hover:scale-105"
-              />
-              <div
-                v-else
-                class="w-full h-full flex flex-col items-center justify-center gap-3 select-none"
-              >
-                <!-- Grid de puntos decorativo -->
-                <div
-                  class="absolute inset-0 opacity-20"
-                  style="
-                    background-image: radial-gradient(
-                      circle,
-                      rgba(139, 92, 246, 0.15) 1px,
-                      transparent 1px
-                    );
-                    background-size: 24px 24px;
-                  "
-                />
-                <span
-                  class="relative text-5xl font-black tracking-tighter text-white/[0.07] uppercase z-10"
-                >
-                  {{ project.name.charAt(0) }}
-                </span>
-                <span
-                  class="relative text-[10px] tracking-widest uppercase text-white/20 border border-white/10 px-3 py-1 rounded-full z-10"
-                >
-                  {{
-                    project.category === "desktop"
-                      ? "App de escritorio"
-                      : "Sin captura"
-                  }}
-                </span>
-              </div>
-
-              <!-- Link hover overlay -->
-              <div
-                v-if="project.link"
-                class="absolute inset-0 bg-violet-950/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20"
-              >
-                <span
-                  class="text-xs tracking-widest uppercase text-violet-300 font-bold"
-                >
-                  Ver sitio →
-                </span>
-              </div>
-
-              <!-- Badge featured -->
-              <div
-                v-if="project.featured"
-                class="absolute top-3 left-3 z-10 text-xs tracking-widest uppercase text-violet-300 border border-violet-700/40 px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-sm"
-              >
-                Destacado
-              </div>
-            </div>
-
-            <!-- Content -->
-            <div class="p-7 flex flex-col gap-4 flex-1">
-              <!-- Meta row -->
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                  <span class="text-xs font-mono text-violet-400">{{
-                    project.number
-                  }}</span>
-                  <span class="text-white/20 text-xs">·</span>
-                  <span class="text-xs text-white/20">{{ project.year }}</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span
-                    class="text-[10px] tracking-widest uppercase border px-2 py-0.5 rounded-full"
-                    :class="statusColor[project.status]"
-                  >
-                    {{ project.status }}
-                  </span>
-                  <span
-                    class="text-[10px] tracking-widest uppercase text-white/20 border border-white/10 px-2 py-0.5 rounded-full"
-                  >
-                    {{ project.version }}
-                  </span>
-                </div>
-              </div>
-
-              <!-- Title -->
-              <h3 class="text-2xl font-bold tracking-tight text-white">
-                {{ project.name }}
-              </h3>
-
-              <!-- Description -->
-              <p class="text-sm text-white/40 leading-relaxed flex-1">
-                {{ project.description }}
-              </p>
-
-              <!-- Tags -->
-              <div
-                class="flex items-center gap-2 flex-wrap pt-3 border-t border-white/5"
-              >
-                <span
-                  v-for="tag in project.tags"
-                  :key="tag"
-                  class="text-[10px] tracking-widest uppercase px-2 py-0.5 rounded-full border border-white/10 text-white/30 transition-all duration-300"
-                  :class="
-                    hoveredId === project.id
-                      ? 'border-violet-700/40 text-violet-300'
-                      : ''
-                  "
-                >
-                  {{ tag }}
-                </span>
-              </div>
-            </div>
+  <div class="brand-light min-h-screen">
+    <section class="px-5 pb-12 pt-32 sm:px-8 sm:pb-16 md:pt-36">
+      <div class="mx-auto max-w-7xl">
+        <p class="text-sm font-semibold uppercase tracking-[.18em] text-[#67479F]">Portfolio · VibraniumCode</p>
+        <div class="mt-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-3xl">
+            <h1 class="text-5xl font-semibold leading-[1.02] tracking-[-.055em] text-[#20292E] sm:text-6xl md:text-7xl">Proyectos que resuelven trabajo real.</h1>
+            <p class="mt-5 max-w-2xl text-lg leading-relaxed text-[#20292E]/70">Una selección de sitios, tiendas y sistemas desarrollados para distintos negocios y equipos.</p>
           </div>
-        </div>
-
-        <!-- Empty state -->
-        <div v-if="filtered.length === 0" class="text-center py-24">
-          <p class="text-white/20 text-sm tracking-widest uppercase">
-            No hay proyectos en esta categoría
-          </p>
+          <p class="shrink-0 border-l-2 border-[#C7F000] pl-4 text-sm font-medium text-[#20292E]/70">{{ allProjects.length }} proyectos<br />en distintas etapas y formatos</p>
         </div>
       </div>
     </section>
-  </main>
+
+    <section class="px-5 pb-8 sm:px-8" aria-label="Filtrar proyectos">
+      <div class="mx-auto flex max-w-7xl flex-wrap gap-2 border-b border-[#20292E]/12 pb-7" role="group" aria-label="Categoría de proyecto">
+        <button v-for="cat in categories" :key="cat" type="button" @click="activeFilter = cat" :aria-pressed="activeFilter === cat" class="min-h-10 rounded-full border px-4 py-2 text-sm font-medium transition focus-visible:outline-offset-4" :class="activeFilter === cat ? 'border-[#20292E] bg-[#20292E] text-[#F6F7F4]' : 'border-[#20292E]/15 bg-white text-[#20292E]/75 hover:border-[#20292E]/45 hover:text-[#20292E]'">
+          {{ categoryLabel[cat] ?? cat }}
+        </button>
+      </div>
+    </section>
+
+    <section class="px-5 pb-24 pt-4 sm:px-8 md:pb-32">
+      <div class="mx-auto max-w-7xl">
+        <p class="mb-6 text-sm text-[#20292E]/55" aria-live="polite">{{ filtered.length }} {{ filtered.length === 1 ? 'proyecto' : 'proyectos' }}</p>
+        <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <article v-for="project in filtered" :key="project.id" class="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#20292E]/10 bg-white shadow-[0_8px_30px_rgba(32,41,46,.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(32,41,46,.11)]">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#e9ece8]">
+              <img v-if="project.image" :src="project.image" :alt="`Vista de ${project.name}`" loading="lazy" class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.025]" />
+              <div v-else class="grid h-full place-items-center bg-[#20292E] text-center">
+                <span class="text-5xl font-semibold tracking-tight text-[#F6F7F4]/80">{{ project.name }}</span>
+              </div>
+              <span v-if="project.featured" class="absolute left-4 top-4 rounded-full bg-[#C7F000] px-3 py-1.5 text-xs font-semibold text-[#20292E]">Destacado</span>
+              <span class="absolute bottom-4 left-4 rounded-full border border-white/30 bg-[#20292E]/90 px-3 py-1.5 text-xs font-medium text-[#F6F7F4] backdrop-blur">{{ project.status }}</span>
+              <span v-if="!project.link" class="absolute bottom-4 right-4 rounded-full bg-[#F6F7F4] px-3 py-1.5 text-xs font-medium text-[#20292E]">Uso interno</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6 sm:p-7">
+              <div class="flex items-center gap-2 text-xs text-[#20292E]/55">
+                <span>{{ project.number }}</span><span aria-hidden="true">·</span><span>{{ project.year }}</span><span aria-hidden="true">·</span><span>{{ project.version }}</span>
+              </div>
+              <h2 class="mt-3 text-2xl font-semibold tracking-[-.03em] text-[#20292E]">{{ project.name }}</h2>
+              <p class="mt-3 flex-1 text-base leading-relaxed text-[#20292E]/70">{{ project.description }}</p>
+              <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tecnologías del proyecto">
+                <li v-for="tag in project.tags.slice(0, 5)" :key="tag" class="rounded-full bg-[#20292E]/[.055] px-3 py-1 text-xs font-medium text-[#20292E]/75">{{ tag }}</li>
+                <li v-if="project.tags.length > 5" class="rounded-full bg-[#20292E]/[.055] px-3 py-1 text-xs font-medium text-[#20292E]/65">+{{ project.tags.length - 5 }}</li>
+              </ul>
+              <a v-if="project.link" :href="project.link" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#C7F000] px-5 py-2.5 text-sm font-semibold text-[#20292E] transition hover:bg-[#d6ff22] focus-visible:outline-offset-4">
+                Visitar proyecto
+                <svg aria-hidden="true" viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 15 15 5M6 5h9v9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <span v-else class="mt-6 inline-flex min-h-11 w-fit items-center rounded-full border border-[#20292E]/15 px-5 py-2.5 text-sm font-medium text-[#20292E]/65">Acceso restringido</span>
+            </div>
+          </article>
+        </div>
+        <div v-if="filtered.length === 0" class="rounded-2xl border border-[#20292E]/10 bg-white px-6 py-16 text-center text-base text-[#20292E]/65">No hay proyectos en esta categoría.</div>
+      </div>
+    </section>
+  </div>
 </template>

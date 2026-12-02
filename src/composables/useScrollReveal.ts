@@ -4,6 +4,13 @@ export function useScrollReveal() {
   let observer: IntersectionObserver | null = null
 
   onMounted(() => {
+    document.documentElement.classList.add('scroll-reveal-ready')
+
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('revealed'))
+      return
+    }
+
     observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -15,8 +22,8 @@ export function useScrollReveal() {
         })
       },
       {
-        threshold: 0.08,    // aparece cuando el 15% del elemento es visible
-        rootMargin: '0px 0px -20% 0px', // ajusta el margen para revelar un poco antes
+        threshold: 0.03,
+        rootMargin: '0px 0px 12% 0px',
       }
     )
 

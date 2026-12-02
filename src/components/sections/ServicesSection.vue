@@ -1,158 +1,109 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { useScrollReveal } from "@/composables/useScrollReveal";
-useScrollReveal();
-
-const hoveredIndex = ref<number | null>(null);
+import goodPreview from "@/assets/projects/goodWeb.png";
+import tortillaPreview from "@/assets/projects/tortillasWeb.png";
+import barberPreview from "@/assets/projects/barberImg.png";
 
 const services = [
   {
-    number: "01",
-    title: "Desarrollo Web",
+    id: "web",
+    title: "Web, tiendas y sistemas",
     description:
-      "Sitios y aplicaciones web modernas, rápidas y escalables. Desde una landing page hasta un sistema complejo.",
-    tags: ["Vue", "React", "TypeScript"],
+      "Experiencias digitales y herramientas internas diseñadas para las necesidades reales de tu negocio.",
+    label: "Desarrollo a medida",
+    images: [goodPreview, tortillaPreview, barberPreview],
   },
   {
-    number: "02",
-    title: "Software a Medida",
+    id: "automation",
+    title: "Automatizaciones e integración",
     description:
-      "Desarrollamos exactamente lo que tu negocio necesita. Sin soluciones genéricas, sin funciones de más.",
-    tags: ["Análisis", "Diseño", "Desarrollo"],
+      "Conectamos pasos y herramientas para reducir tareas repetitivas y dar continuidad a cada proceso.",
+    label: "Procesos conectados",
+    images: [],
   },
   {
-    number: "03",
-    title: "E-commerce",
+    id: "communication",
+    title: "Comunicación en redes",
     description:
-      "Tiendas online listas para vender. Diseño, desarrollo e integración con MercadoPago.",
-    tags: ["MercadoPago", "Tienda Online", "Pagos"],
-  },
-  {
-    number: "04",
-    title: "Backend & APIs",
-    description:
-      "La lógica detrás de tu producto. Servicios robustos y escalables.",
-    tags: ["Node.js", "Express", "Python"],
+      "Acompañamos la forma de presentar tus servicios con mensajes claros y piezas coherentes con tu marca.",
+    label: "Acompañamiento",
+    images: [],
   },
 ];
-
-//hoveredIndex — guarda el índice de la card sobre la que está el mouse. Arranca en null porque ninguna está hovered al inicio. Lo usamos para aplicar estilos al hover de cada card individualmente.
-//ref<number | null> — esto es TypeScript diciéndole al ref que puede ser un número o null. Si ponés solo ref(null) TypeScript no sabe que después va a guardar números.
-//services — array con los 4 servicios. Cada uno tiene number, title, description y tags. Los tags son las tecnologías o conceptos clave de cada servicio.
-{
-  /* 
-@mouseenter y @mouseleave — cuando el mouse entra a una card guarda su índice en hoveredIndex, cuando sale lo resetea a null.
-La línea izquierda violeta:
-opacity-0 por defecto
-opacity-100 cuando está hovered
-Es ese detalle sutil que hace que se sienta premium.
-translate-x-2 en la flecha — cuando hover, la flecha se mueve 8px a la derecha. Pequeño detalle que da vida.
-Los tags cambian de border-white/10 text-white/30 a border-violet-700/40 text-violet-300 al hover — todo el color de la card se sincroniza. */
-}
 </script>
+
 <template>
-  <section class="relative bg-black py-32 px-6">
-    <!-- Header de sección -->
-    <div
-      data-reveal
-      class="max-w-7xl mx-auto mb-16 flex items-end justify-between"
-    >
-      <div class="flex flex-col gap-4">
-        <!-- Badge -->
-        <span class="text-xs tracking-widest uppercase text-violet-400">
-          Lo que hacemos
-        </span>
-        <!-- Título -->
-        <h2
-          class="text-5xl md:text-6xl font-black tracking-tighter text-white leading-none"
-        >
-          Servicios
-        </h2>
+  <section id="services" class="brand-light px-5 py-20 sm:px-8 md:py-28">
+    <div class="mx-auto max-w-7xl">
+      <div class="mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[.18em] text-[#67479F]">Qué podemos ordenar juntos</p>
+          <h2 class="mt-4 text-4xl font-semibold leading-tight tracking-[-.04em] text-[#20292E] sm:text-5xl">Tecnología útil, de punta a punta.</h2>
+        </div>
+        <RouterLink to="/services" class="w-fit rounded-full border border-[#20292E]/25 px-5 py-3 text-base font-semibold text-[#20292E] transition hover:border-[#20292E] hover:bg-[#20292E] hover:text-[#F6F7F4]">
+          Ver todos los servicios
+        </RouterLink>
       </div>
 
-      <!-- Link ver todos -->
-      <RouterLink
-        to="/services"
-        class="hidden md:inline-flex items-center gap-2 text-sm tracking-widest uppercase text-white/40 hover:text-white transition-colors duration-300"
-      >
-        Ver todos <span>→</span>
-      </RouterLink>
-    </div>
-
-    <!-- Cards -->
-    <div data-reveal class="max-w-7xl mx-auto flex flex-col">
-      <div
-        v-for="(service, index) in services"
-        :key="index"
-        class="group relative flex items-center justify-between px-8 py-8 border-t border-white/5 cursor-pointer transition-all duration-300"
-        :class="hoveredIndex === index ? 'bg-violet-950/20' : ''"
-        @mouseenter="hoveredIndex = index"
-        @mouseleave="hoveredIndex = null"
-      >
-        <!-- Línea izquierda activa -->
-        <span
-          class="absolute left-0 top-0 h-full w-px bg-violet-500 transition-all duration-300"
-          :class="hoveredIndex === index ? 'opacity-100' : 'opacity-0'"
-        />
-
-        <!-- Número + Título + Tags -->
-        <div class="flex items-center gap-8">
-          <!-- Número -->
-          <span
-            class="text-sm font-mono transition-colors duration-300"
-            :class="
-              hoveredIndex === index ? 'text-violet-400' : 'text-white/20'
-            "
-          >
-            {{ service.number }}
-          </span>
-
-          <!-- Título y descripción -->
-          <div class="flex flex-col gap-1">
-            <h3 class="text-xl md:text-2xl font-bold tracking-tight text-white">
-              {{ service.title }}
-            </h3>
-            <p
-              class="text-sm text-white/40 max-w-md transition-all duration-300"
-              :class="hoveredIndex === index ? 'text-white/60' : ''"
-            >
-              {{ service.description }}
-            </p>
-          </div>
-        </div>
-
-        <!-- Tags + Flecha -->
-        <div class="hidden md:flex items-center gap-6">
-          <!-- Tags -->
-          <div class="flex items-center gap-2">
-            <span
-              v-for="tag in service.tags"
-              :key="tag"
-              class="text-xs tracking-widest uppercase px-3 py-1 rounded-full border border-white/10 text-white/30 transition-all duration-300"
-              :class="
-                hoveredIndex === index
-                  ? 'border-violet-700/40 text-violet-300'
-                  : ''
-              "
-            >
-              {{ tag }}
-            </span>
+      <div class="grid gap-5 lg:grid-cols-3">
+        <article v-for="service in services" :key="service.id" class="group overflow-hidden rounded-[1.5rem] border border-[#20292E]/12 bg-white shadow-[0_12px_40px_rgba(32,41,46,.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_48px_rgba(32,41,46,.12)]">
+          <div v-if="service.id === 'web'" class="relative h-56 overflow-hidden bg-[#20292E]">
+            <img :src="service.images[0]" alt="Vista de tienda online desarrollada para GOOD" class="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
+            <div class="absolute inset-x-4 bottom-4 flex gap-2">
+              <img v-for="(image, imageIndex) in service.images.slice(1)" :key="imageIndex" :src="image" :alt="imageIndex === 0 ? 'Catálogo online de Tortillas La 7' : 'Sistema de turnos para barberías'" class="h-16 w-24 rounded-lg border border-white/70 object-cover object-top shadow-lg" />
+            </div>
+            <span class="absolute right-4 top-4 rounded-full bg-[#C7F000] px-3 py-1 text-xs font-bold uppercase tracking-wide text-[#20292E]">Ejemplos reales</span>
           </div>
 
-          <!-- Flecha -->
-          <span
-            class="text-white/20 text-xl transition-all duration-300"
-            :class="
-              hoveredIndex === index ? 'text-violet-400 translate-x-2' : ''
-            "
-          >
-            →
-          </span>
-        </div>
+          <div v-else-if="service.id === 'automation'" class="relative flex h-56 items-center justify-center overflow-hidden bg-[#20292E] px-5">
+            <svg aria-hidden="true" class="absolute inset-0 h-full w-full opacity-60" viewBox="0 0 500 240" fill="none">
+              <path d="M0 52h82l28 28h96m83 0h85l34-34h92M0 194h62l26-26h90m108 0h93l34 34h87" stroke="#34434A" stroke-width="2" />
+              <circle cx="110" cy="80" r="5" fill="#C7F000"/><circle cx="289" cy="80" r="5" fill="#63C7E8"/><circle cx="408" cy="46" r="5" fill="#A477FF"/>
+            </svg>
+            <div class="relative grid w-full grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2">
+              <div class="rounded-xl border border-[#C7F000]/40 bg-[#20292E] p-3 text-center">
+                <span class="mx-auto grid h-9 w-9 place-items-center rounded-full bg-[#C7F000] text-sm font-bold text-[#20292E]">01</span>
+                <p class="mt-2 text-xs font-semibold text-[#F6F7F4] sm:text-sm">Consulta</p>
+              </div>
+              <span class="h-px w-3 bg-[#63C7E8] sm:w-5" />
+              <div class="rounded-xl border border-[#63C7E8]/40 bg-[#20292E] p-3 text-center">
+                <span class="mx-auto grid h-9 w-9 place-items-center rounded-full bg-[#63C7E8] text-sm font-bold text-[#20292E]">02</span>
+                <p class="mt-2 text-xs font-semibold text-[#F6F7F4] sm:text-sm">Registro</p>
+              </div>
+              <span class="h-px w-3 bg-[#A477FF] sm:w-5" />
+              <div class="rounded-xl border border-[#A477FF]/40 bg-[#20292E] p-3 text-center">
+                <span class="mx-auto grid h-9 w-9 place-items-center rounded-full bg-[#A477FF] text-sm font-bold text-[#20292E]">03</span>
+                <p class="mt-2 text-xs font-semibold text-[#F6F7F4] sm:text-sm">Equipo</p>
+              </div>
+            </div>
+          </div>
+
+          <div v-else class="relative flex h-56 items-center justify-center overflow-hidden bg-[#20292E] p-5">
+            <img src="/brand/reel-automatizacion-cover.png" alt="Portada de una pieza de comunicación de VibraniumCode sobre automatización" class="h-full w-auto rounded-xl object-contain shadow-xl" />
+            <span class="absolute bottom-4 right-4 rounded-full bg-[#F6F7F4] px-3 py-1 text-xs font-semibold text-[#20292E]">Estilo de marca</span>
+          </div>
+
+          <div class="p-6 sm:p-7">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-[#67479F]">{{ service.label }}</p>
+            <h3 class="mt-3 text-2xl font-semibold tracking-[-.03em] text-[#20292E]">{{ service.title }}</h3>
+            <p class="mt-3 text-base leading-relaxed text-[#20292E]/70">{{ service.description }}</p>
+            <RouterLink :to="`/services#${service.id}`" class="mt-6 inline-flex min-h-11 items-center font-semibold text-[#20292E] underline decoration-[#C7F000] decoration-2 underline-offset-4 hover:text-[#67479F]">
+              Conocer el servicio
+            </RouterLink>
+          </div>
+        </article>
       </div>
 
-      <!-- Borde final -->
-      <div class="border-t border-white/5" />
+      <div class="mt-6 flex flex-col gap-5 rounded-2xl border border-[#67479F]/20 bg-[#A477FF]/[.08] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div class="flex items-start gap-4">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#A477FF] text-lg font-bold text-[#20292E]" aria-hidden="true">DB</span>
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[.15em] text-[#67479F]">Próximamente</p>
+            <h3 class="mt-1 text-xl font-semibold text-[#20292E]">Cursos de bases de datos</h3>
+            <p class="mt-1 text-base text-[#20292E]/70">Estamos preparando contenidos para aprender y practicar. Todavía no están disponibles.</p>
+          </div>
+        </div>
+        <span class="w-fit rounded-full border border-[#67479F]/25 px-4 py-2 text-sm font-semibold text-[#67479F]">En preparación</span>
+      </div>
     </div>
   </section>
 </template>

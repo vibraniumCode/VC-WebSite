@@ -32,10 +32,10 @@ const steps = [
 </script>
 
 <template>
-  <section class="bg-black px-6 py-24 md:py-32">
+  <section class="brand-dark relative overflow-hidden bg-black px-5 py-24 md:py-32 sm:px-8">
     <div class="max-w-7xl mx-auto">
       <div data-reveal class="mb-12 md:mb-16">
-        <span class="text-xs tracking-widest uppercase text-violet-400">De la idea al producto</span>
+        <span class="text-sm tracking-widest uppercase text-violet-400">De la idea al producto</span>
         <h2 class="mt-4 text-5xl md:text-6xl font-black tracking-tighter text-white leading-none">
           Cómo trabajamos
         </h2>
@@ -53,7 +53,7 @@ const steps = [
         >
           <span class="text-sm font-mono text-violet-400">{{ step.number }}</span>
           <h3 class="mt-6 text-xl font-bold text-white">{{ step.title }}</h3>
-          <p class="mt-3 text-sm text-white/45 leading-relaxed">{{ step.description }}</p>
+          <p class="mt-3 text-base text-white/65 leading-relaxed">{{ step.description }}</p>
         </li>
       </ol>
     </div>

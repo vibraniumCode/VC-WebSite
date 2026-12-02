@@ -31,13 +31,13 @@ const timeline = [
 
 <template>
   <!-- Hero -->
-  <section class="bg-black pt-40 pb-16 px-6">
+  <section class="brand-light bg-black px-5 pb-12 pt-32 sm:px-8 md:pt-40">
     <div class="max-w-7xl mx-auto flex flex-col gap-4">
       <span class="text-xs tracking-widest uppercase text-violet-400">
         Nosotros
       </span>
       <h1
-        class="text-6xl md:text-8xl font-black tracking-tighter text-white leading-none"
+        class="text-5xl font-semibold tracking-[-.05em] text-white leading-[1.02] sm:text-6xl md:text-7xl"
       >
         Quiénes<br />somos.
       </h1>
@@ -56,7 +56,7 @@ const timeline = [
   <div class="border-t border-white/5" />
 
   <!-- Timeline -->
-  <section class="bg-black py-32 px-6">
+  <section class="brand-light bg-black px-5 py-20 sm:px-8 md:py-28">
     <div class="max-w-7xl mx-auto flex flex-col gap-16">
       <!-- Header -->
       <div class="flex flex-col gap-4">

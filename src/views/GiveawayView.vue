@@ -3,6 +3,7 @@ import { onMounted } from "vue";
 
 const instagramProfile = "https://www.instagram.com/vibraniumcode/";
 const winnerAnnouncement = "30 de noviembre de 2026";
+const contestEnded = Date.now() >= Date.parse("2026-11-29T23:59:00-03:00");
 const contestTerms = [
   {
     title: "Organizador y vigencia",
@@ -71,25 +72,24 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen overflow-hidden bg-black text-white">
-    <section class="relative px-6 pb-24 pt-16 md:pb-32 md:pt-24">
+  <div class="brand-dark min-h-screen overflow-hidden bg-black text-white">
+    <section class="relative px-5 pb-24 pt-32 sm:px-8 md:pb-32 md:pt-36">
       <div
         class="pointer-events-none absolute -right-40 top-0 h-[34rem] w-[34rem] rounded-full bg-violet-700/15 blur-[110px]"
         aria-hidden="true"
       />
       <div class="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.08fr_0.92fr]">
         <div>
-          <p class="mb-7 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-violet-300">
+          <p class="mb-7 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#C7F000]">
             <span class="h-px w-9 bg-violet-400" />
-            Sorteo para emprendedores
+            {{ contestEnded ? "Convocatoria finalizada" : "Sorteo para emprendedores" }}
           </p>
           <h1 class="max-w-3xl text-5xl font-black leading-[0.98] tracking-tighter sm:text-6xl md:text-7xl">
-            Tu negocio puede tener
-            <span class="text-violet-300"> su propia web.</span>
+            <template v-if="contestEnded">Gracias por ser parte del sorteo.</template>
+            <template v-else>Tu negocio puede tener <span class="text-violet-300">su propia web.</span></template>
           </h1>
           <p class="mt-8 max-w-2xl text-lg leading-relaxed text-white/60 md:text-xl">
-            Vamos a sortear una landing page para ayudar a un emprendimiento a mostrar
-            lo que hace y facilitar el contacto con sus futuros clientes.
+            {{ contestEnded ? `La convocatoria cerró el 29 de noviembre de 2026. Para consultar novedades sobre el resultado, visitá nuestro Instagram.` : "Vamos a sortear una landing page para ayudar a un emprendimiento a mostrar lo que hace y facilitar el contacto con sus futuros clientes." }}
           </p>
           <div class="mt-10 flex flex-col gap-4 sm:flex-row">
             <a
@@ -98,20 +98,21 @@ onMounted(() => {
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-3 rounded-full bg-violet-500 px-7 py-4 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-violet-400"
             >
-              Ver Instagram
+              {{ contestEnded ? "Consultar novedades" : "Ver Instagram" }}
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg">
                 <path d="M6 14 14 6M7 6h7v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
-            <a
+            <a v-if="!contestEnded"
               href="#como-participar"
               class="inline-flex items-center justify-center rounded-full border border-white/15 px-7 py-4 text-sm font-semibold text-white/75 transition hover:border-white/40 hover:text-white"
             >
               Cómo participar
             </a>
+            <a v-else href="#bases" class="inline-flex items-center justify-center rounded-full border border-white/15 px-7 py-4 text-base font-semibold text-white/75 transition hover:border-white/40 hover:text-white">Ver las bases</a>
           </div>
-          <p class="mt-5 text-xs leading-relaxed text-white/35">
-            Participá desde la publicación oficial hasta el 29 de noviembre. Consultá las condiciones completas más abajo.
+          <p class="mt-5 text-sm leading-relaxed text-white/55">
+            {{ contestEnded ? `El sorteo estaba previsto para anunciarse el ${winnerAnnouncement}.` : "Consultá las condiciones completas antes de participar." }}
           </p>
         </div>
 
@@ -158,9 +159,9 @@ onMounted(() => {
 
             <div class="mt-5 flex items-center justify-between rounded-xl border border-white/10 px-4 py-3 text-xs">
               <span class="text-white/45">Estado de la convocatoria</span>
-              <span class="flex items-center gap-2 font-medium text-amber-200">
-                <span class="h-1.5 w-1.5 rounded-full bg-amber-300" />
-                Anuncio 30/11
+                <span class="flex items-center gap-2 font-medium text-[#C7F000]">
+                <span class="h-2 w-2 rounded-full bg-[#C7F000]" />
+                {{ contestEnded ? "Convocatoria cerrada" : "Anuncio 30/11" }}
               </span>
             </div>
           </div>
@@ -168,13 +169,13 @@ onMounted(() => {
       </div>
     </section>
 
-    <section id="como-participar" class="border-y border-white/5 bg-[#080809] px-6 py-24 md:py-32">
+    <section id="como-participar" class="border-y border-white/10 bg-[#182126] px-6 py-24 md:py-32">
       <div class="mx-auto max-w-7xl">
         <div class="max-w-2xl">
           <p class="text-xs font-semibold uppercase tracking-[0.26em] text-violet-300">El recorrido</p>
-          <h2 class="mt-5 text-4xl font-black tracking-tighter sm:text-5xl">¿Cómo participar?</h2>
+          <h2 class="mt-5 text-4xl font-black tracking-tighter sm:text-5xl">{{ contestEnded ? "Así fue la participación" : "¿Cómo participar?" }}</h2>
           <p class="mt-5 text-base leading-relaxed text-white/50">
-            Participá desde la publicación oficial del sorteo en Instagram, durante las fechas indicadas en estas bases.
+            {{ contestEnded ? "La participación se realizó desde la publicación oficial en Instagram, dentro del período indicado en estas bases." : "Participá desde la publicación oficial del sorteo en Instagram, durante las fechas indicadas en estas bases." }}
           </p>
         </div>
 
@@ -212,8 +213,8 @@ onMounted(() => {
         <div>
           <p class="text-xs font-semibold uppercase tracking-[0.26em] text-violet-300">Después de participar</p>
           <h2 class="mt-5 text-4xl font-black tracking-tighter sm:text-5xl">También te contamos cómo sigue.</h2>
-          <p class="mt-5 max-w-xl text-base leading-relaxed text-white/50">
-            La participación comienza hoy y cierra el 29 de noviembre a las 23:59 (hora de Argentina). El resultado se anunciará el {{ winnerAnnouncement }}.
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-white/65">
+            La participación cerró el 29 de noviembre de 2026 a las 23:59 (hora de Argentina). La fecha prevista de anuncio fue el {{ winnerAnnouncement }}.
           </p>
         </div>
         <ol class="space-y-0">

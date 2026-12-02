@@ -12,7 +12,7 @@ onMounted(() => {
 
 <template>
   <section
-    class="relative bg-black min-h-screen flex items-center justify-center overflow-hidden px-6"
+    class="brand-dark relative bg-black min-h-screen flex items-center justify-center overflow-hidden px-6"
   >
     <!-- Fondo decorativo -->
     <span
@@ -67,7 +67,7 @@ onMounted(() => {
           to="/"
           class="inline-flex items-center gap-2 px-6 py-3 bg-violet-700 hover:bg-violet-600 text-white text-sm tracking-widest uppercase rounded-full transition-all duration-300"
         >
-          Volver al inicio →
+          Volver al inicio
         </RouterLink>
         <RouterLink
           to="/contact"
@@ -79,4 +79,4 @@ onMounted(() => {
     </div>
   </section>
 </template>
-  
+

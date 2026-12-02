@@ -10,22 +10,23 @@ const info = [
   { label: "Modalidad", value: "Remoto / Presencial" },
 ];
 
-// ← ¿Tenés esto?
 const social = [
+  {
+    label: "Instagram · @vibraniumcode",
+    url: "https://www.instagram.com/vibraniumcode/",
+  },
   {
     label: "LinkedIn",
     url: "https://www.linkedin.com/in/marcos-antonio-lopez-561a69221/",
-    icon: "→",
   },
   {
     label: "GitHub",
     url: "https://github.com/vibraniumCode",
-    icon: "→",
   },
 ];
 </script>
 <template>
-  <section class="relative bg-black py-32 px-6">
+  <section class="brand-light relative bg-black px-5 py-20 sm:px-8 md:py-28">
     <div
       class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center"
     >
@@ -34,10 +35,12 @@ const social = [
         <!-- Badge -->
         <span
           data-reveal
-          class="text-xs tracking-widest uppercase text-violet-400"
+          class="text-sm tracking-widest uppercase text-violet-400"
         >
           Quiénes somos
         </span>
+
+        <img data-reveal src="/brand/vibraniumcode-nodo-color.png" alt="VibraniumCode" class="h-auto w-64 max-w-full object-contain" loading="lazy" />
 
         <!-- Título -->
         <h2
@@ -68,7 +71,7 @@ const social = [
             class="flex items-center gap-4 py-3 border-b border-white/5"
           >
             <span
-              class="text-xs tracking-widest uppercase text-white/20 w-32 shrink-0"
+              class="text-sm tracking-widest uppercase text-white/40 w-32 shrink-0"
             >
               {{ item.label }}
             </span>
@@ -79,7 +82,7 @@ const social = [
         </div>
 
         <!-- Social links -->
-        <div data-reveal class="flex items-center gap-4 pt-2">
+        <div data-reveal class="flex flex-wrap items-center gap-3 pt-2">
           <a
             v-for="s in social"
             :key="s.label"
@@ -88,7 +91,7 @@ const social = [
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 px-5 py-2 border border-white/10 text-white/40 hover:border-violet-700/60 hover:text-violet-300 text-sm tracking-widest uppercase rounded-full transition-all duration-300"
           >
-            {{ s.label }} {{ s.icon }}
+            {{ s.label }}
           </a>
         </div>
       </div>
@@ -114,21 +117,14 @@ const social = [
             />
 
             <!-- Overlay sutil -->
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
-            />
-
             <!-- Badge sobre la foto -->
-            <div
-              class="absolute bottom-4 left-4 right-4 flex items-center justify-between"
-            >
+            <div class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-[#20292E]/90 px-4 py-3 backdrop-blur-sm">
               <div class="flex flex-col">
-                <span class="text-white font-bold text-sm">Marcos López</span>
-                <span class="text-white/50 text-xs"
+                <span class="text-[#F6F7F4] font-bold text-sm">Marcos López</span>
+                <span class="text-[#F6F7F4]/70 text-sm"
                   >Founder · VibraniumCode</span
                 >
               </div>
-              <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
             </div>
           </div>
         </div>

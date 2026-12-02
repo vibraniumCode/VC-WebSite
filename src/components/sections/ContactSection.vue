@@ -59,11 +59,16 @@ const contactInfo = [
     value: "+54 11 5425 1100",
     url: "https://wa.me/5491154251100",
   },
+  {
+    label: "Instagram",
+    value: "@vibraniumcode",
+    url: "https://www.instagram.com/vibraniumcode/",
+  },
 ];
 </script>
 
 <template>
-  <section class="relative bg-black py-32 px-6">
+  <section id="contact-form" class="brand-dark relative bg-black px-5 py-20 sm:px-8 md:py-28">
     <div
       class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-start"
     >
@@ -93,9 +98,9 @@ const contactInfo = [
           href="https://wa.me/5491154251100"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex w-fit items-center gap-3 px-6 py-3 rounded-full border border-green-500/40 text-green-300 hover:bg-green-500/10 transition-colors"
+          class="inline-flex w-fit items-center gap-3 px-6 py-3 rounded-full border border-[#C7F000]/45 text-[#C7F000] hover:bg-[#C7F000]/[.08] transition-colors"
         >
-          Escribinos por WhatsApp <span aria-hidden="true">↗</span>
+          Escribinos por WhatsApp
         </a>
 
         <!-- Info de contacto -->
@@ -109,7 +114,7 @@ const contactInfo = [
             class="flex items-center gap-4 py-4 border-b border-white/5 group transition-all duration-300"
           >
             <span
-              class="text-xs tracking-widest uppercase text-white/20 w-24 shrink-0"
+              class="text-sm tracking-widest uppercase text-white/45 w-24 shrink-0"
             >
               {{ item.label }}
             </span>
@@ -117,11 +122,6 @@ const contactInfo = [
               class="text-white/60 group-hover:text-violet-300 transition-colors duration-300"
             >
               {{ item.value }}
-            </span>
-            <span
-              class="ml-auto text-white/20 group-hover:text-violet-400 group-hover:translate-x-1 transition-all duration-300"
-            >
-              →
             </span>
           </a>
         </div>
@@ -131,7 +131,7 @@ const contactInfo = [
       <form data-reveal class="flex flex-col gap-6" @submit.prevent="handleSubmit">
         <!-- Name -->
         <div class="flex flex-col gap-2">
-          <label for="contact-name" class="text-xs tracking-widest uppercase text-white/40">
+          <label for="contact-name" class="text-sm tracking-widest uppercase text-white/70">
             Nombre
           </label>
           <input
@@ -142,13 +142,13 @@ const contactInfo = [
             autocomplete="name"
             required
             placeholder="Tu nombre"
-            class="bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/20 text-sm focus:outline-none focus:border-violet-700/60 focus:bg-violet-950/10 transition-all duration-300"
+            class="bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/50 text-base focus:outline-none focus:border-[#63C7E8] focus:bg-violet-950/10 transition-all duration-300"
           />
         </div>
 
         <!-- Email -->
         <div class="flex flex-col gap-2">
-          <label for="contact-email" class="text-xs tracking-widest uppercase text-white/40">
+          <label for="contact-email" class="text-sm tracking-widest uppercase text-white/70">
             Email
           </label>
           <input
@@ -159,13 +159,13 @@ const contactInfo = [
             autocomplete="email"
             required
             placeholder="tu@email.com"
-            class="bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/20 text-sm focus:outline-none focus:border-violet-700/60 focus:bg-violet-950/10 transition-all duration-300"
+            class="bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/50 text-base focus:outline-none focus:border-[#63C7E8] focus:bg-violet-950/10 transition-all duration-300"
           />
         </div>
 
         <!-- Mensaje -->
         <div class="flex flex-col gap-2">
-          <label for="contact-message" class="text-xs tracking-widest uppercase text-white/40">
+          <label for="contact-message" class="text-sm tracking-widest uppercase text-white/70">
             Mensaje
           </label>
           <textarea
@@ -175,7 +175,7 @@ const contactInfo = [
             required
             placeholder="Contanos tu proyecto..."
             rows="5"
-            class="bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/20 text-sm focus:outline-none focus:border-violet-700/60 focus:bg-violet-950/10 transition-all duration-300 resize-none"
+            class="bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/50 text-base focus:outline-none focus:border-[#63C7E8] focus:bg-violet-950/10 transition-all duration-300 resize-y"
           />
         </div>
 
@@ -183,16 +183,16 @@ const contactInfo = [
         <button
           type="submit"
           :disabled="sending || sent"
-          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm tracking-widest uppercase transition-all duration-300 font-medium"
+          class="inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 rounded-full text-base tracking-wide uppercase transition-all duration-300 font-semibold"
           :class="
             sent
-              ? 'bg-green-700 text-white border border-green-600'
-              : 'bg-violet-700 hover:bg-violet-600 text-white'
+              ? 'bg-[#C7F000] text-[#20292E] border border-[#C7F000]'
+              : 'bg-[#C7F000] hover:bg-[#d6ff22] text-[#20292E]'
           "
         >
           <span v-if="sending">Enviando...</span>
           <span v-else-if="sent">Mensaje enviado ✓</span>
-          <span v-else>Enviar mensaje →</span>
+          <span v-else>Enviar mensaje</span>
         </button>
         <p v-if="sent" role="status" aria-live="polite" class="text-sm text-green-300">
           Mensaje enviado. Gracias por escribirnos.
